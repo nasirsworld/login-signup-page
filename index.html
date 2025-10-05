@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Login / Signup</title>
+   <link rel="stylesheet" href="style.css">
+   <style>
+      /* Center the wrapper on all screens without changing your main CSS */
+      body {
+         margin: 0;
+         padding: 0;
+         height: 100vh;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         background-color: var(--bg-color);
+         transition: background 0.3s, color 0.3s;
+      }
+
+      /* Optional theme button styling */
+      .theme-toggle {
+         position: absolute;
+         top: 20px;
+         right: 20px;
+         background: none;
+         border: 2px solid var(--main-color);
+         color: var(--main-color);
+         padding: 8px 15px;
+         border-radius: 6px;
+         font-weight: 600;
+         cursor: pointer;
+         box-shadow: 3px 3px var(--main-color);
+         transition: 0.3s;
+      }
+      .theme-toggle:active {
+         transform: translate(3px, 3px);
+         box-shadow: 0 0 var(--main-color);
+      }
+   </style>
+</head>
+<body>
+   <button class="theme-toggle" id="themeToggle">🌙 Dark</button>
+
+   <div class="wrapper">
+        <div class="card-switch">
+            <label class="switch">
+               <input class="toggle" type="checkbox">
+               <span class="slider"></span>
+               <span class="card-side"></span>
+               <div class="flip-card__inner">
+                  <div class="flip-card__front">
+                     <div class="title">Log in</div>
+                     <form action="https://docs.google.com/forms/d/e/1FAIpQLSehdND0xfDGi3aAlzjT1dTTGGuR_iKzRqVSR5phvqv1IbNusg/formResponse" class="flip-card__form" method="POST" target="_blank">
+                        <input type="email" name="entry.2017795240" placeholder="Email" class="flip-card__input" required>
+                        <input type="password" name="entry.762758740" placeholder="Password" class="flip-card__input" required>
+                        <button type="submit" class="flip-card__btn">Let's go!</button>
+                     </form>
+                  </div>
+                  <div class="flip-card__back">
+                     <div class="title">Sign up</div>
+                     <form action="https://docs.google.com/forms/d/e/1FAIpQLSeHrj6JkFsUZixMiUqan7Bjl05Ic0XTOcVNBlVogpaSMwT2jg/formResponse" class="flip-card__form" method="POST" target="_blank">
+                        <input type="text" name="entry.356571346" placeholder="Name" class="flip-card__input" required>
+                        <input type="email" name="entry.1498448236" placeholder="Email" class="flip-card__input" required>
+                        <input type="password" name="entry.1438001747" placeholder="Password" class="flip-card__input" required>
+                        <button type="submit" class="flip-card__btn">Confirm!</button>
+                     </form>
+                  </div>
+               </div>
+            </label>
+        </div>   
+   </div>
+
+   <script>
+      // DARK / LIGHT MODE SWITCH
+      const toggleBtn = document.getElementById("themeToggle");
+      let dark = false;
+
+      toggleBtn.addEventListener("click", () => {
+         dark = !dark;
+         document.documentElement.style.setProperty("--bg-color", dark ? "#1e1e1e" : "#fff");
+         document.documentElement.style.setProperty("--font-color", dark ? "#f5f5f5" : "#323232");
+         document.documentElement.style.setProperty("--font-color-sub", dark ? "#bbb" : "#666");
+         document.documentElement.style.setProperty("--main-color", dark ? "#f5f5f5" : "#323232");
+         document.documentElement.style.setProperty("--bg-color-alt", dark ? "#444" : "#666");
+         document.documentElement.style.setProperty("--input-focus", dark ? "#4aa8ff" : "#2d8cf0");
+         toggleBtn.textContent = dark ? "☀️ Light" : "🌙 Dark";
+      });
+   </script>
+</body>
+</html>
